@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Unbounded:wght@200..900&display=swap');
+:root {
+    --first-color: hsl(220, 100%, 62%);
+    --title-color: hsl(220, 8%, 12%);
+    --text-color: hsl(220, 8%, 56%);
+    --body-color: hsl(220, 24%, 94%);
+    --container-color: hsl(220, 48%, 96%);
+    
+    --body-font: "Montserrat", sans-serif;
+    --second-font: "Unbounded" sans-serif;
+    --h3-font-size: 1rem;
+    --normal-font-size: .938rem;
+}
+
+@media screen and (min-width: 1150px) {
+    :root {
+        --normal-font-size: 1rem;
+    }
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    font-family: var(--body-font);
+    font-size: var(--normal-font-size);
+    background-color: var(--body-color);
+    color: var(--text-color);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.carousel {
+    position: relative;
+    max-width: 1120px;
+    padding-block: 5rem;
+    display: grid;
+    align-content: center;
+    row-gap: 2rem;
+    overflow: hidden;
+}
+
+.carousel__card {
+    width: 320px;
+    background-color: var(--container-color);
+    box-shadow: 0 12px 24px hsla(220, 100%, 20%, .1);
+    padding: 1.5rem 1rem 2.5rem;
+    margin-inline: 1rem;
+    border-radius: 3rem;
+    text-align: center;
+}
+
+.carousel__image {
+    width: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 4px 12px hsla(220, 100%, 20%, .3);
+    margin: 0 auto .5rem;
+}
+
+.web_top {
+    box-shadow: 0 12px 24px hsla(220, 100%, 20%, .1);
+    margin-bottom: 90px;
+}
+
+
+.web_body img {
+    width: 320px;
+    height: auto;
+    margin: 50px auto 0;
+}
+
+.web_body p {
+    margin-top: 20px;
+    padding-left: 100px;
+    padding-right: 100px;
+}
+
+.web_body {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.web_logo {
+    width: 80px;
+    height: auto;
+    margin-left: 1.5rem;
+}
+
+.carousel__img {
+    transition: transform .4s;
+}
+
+.web_logo {
+    transition: transform .4s;
+}
+
+.carousel__name {
+    margin-bottom: 1.5rem;
+}
+
+.carousel__name,
+.carousel__number {
+    font: 500 var(--h3-font-size) var(--second-font);
+    color: var(--title-color);
+}
+
+.carousel__card:hover .carousel__img {
+    transform: scale(1.2);
+}
+
+.web_logo:hover {
+    transform: scale(1.2);
+}
+
+.carousel__content {
+    width: max-content;
+    display: flex;
+    animation: scroll 18s linear infinite;
+}
+
+.carousel__reverse {
+    flex-direction: row-reverse;
+    animation-direction: reverse;
+    animation-delay: -1s;
+}
+
+.carousel__content:hover {
+    animation-play-state: paused;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@media screen and (max-width: 320px) {
+    .carousel__card{
+        width: 250px;
+        padding-bottom: 2rem;
+    }
+}
+
+@media screen and (min-width: 1150px) {
+    .carousel {
+        margin-inline: auto;
+        row-gap: 3rem;
+    }
+    .carousel::before,
+    .carousel::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        width: 20%;
+        height: 100%;
+        z-index: 1;
+    }
+    .carousel::before {
+        right: 0;
+        background: linear-gradient(90deg, 
+                hsla(220, 24%, 94%, 0) 0, 
+                var(--body-color) 100%);
+    }
+    .carousel::after {
+        left: 0;
+        background: linear-gradient(90deg,
+                var(--body-color) 0%,
+                hsla(220, 24%, 94%, 0) 100%);
+    }
+}
